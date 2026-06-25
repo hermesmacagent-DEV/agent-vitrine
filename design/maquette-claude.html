@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Votre idée mérite d'exister — On s'occupe du reste</title>
+  <meta name="description" content="Vous avez une idée mais pas d'équipe technique ? Une équipe d'agents IA spécialisés transforme votre idée en produit fini, avec votre validation à chaque étape. De l'idée au produit, sans friction.">
+  <meta name="author" content="Workflow Multi-Agents IA">
+  <meta name="theme-color" content="#0A0E1A">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Votre idée mérite d'exister. On s'occupe du reste.">
+  <meta property="og:description" content="Pas d'équipe de développement ? Pas de problème. Une équipe d'agents IA transforme votre idée en produit fini — avec votre validation à chaque étape.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:alt" content="Quatre agents IA connectés transformant une idée en produit logiciel.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:site_name" content="Workflow Multi-Agents IA">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Votre idée mérite d'exister. On s'occupe du reste.">
+  <meta name="twitter:description" content="Une équipe d'agents IA transforme votre idée en produit fini — avec votre validation à chaque étape.">
+  <meta name="twitter:image" content="og-image.png">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0E1A'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23FF8A5C'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       TECH CHALEUR — Design tokens
+       ===================================================================== */
+    :root {
+      /* Surfaces */
+      --paper:        #F7F5F0;  /* clair, papier chaud  */
+      --paper-2:      #EFEBE2;
+      --night:        #0A0E1A;  /* sombre, nuit profonde */
+      --night-2:      #11172A;
+
+      /* Texte */
+      --ink:          #1A1C22;  /* texte sur clair */
+      --ink-soft:     #565a66;
+      --snow:         #F6F7FB;  /* texte sur sombre */
+      --snow-soft:    #A6ACC0;
+
+      /* Accents — Flamme (idée / étincelle) */
+      --flame-1:      #FF6B4A;
+      --flame-2:      #FFA94D;
+      /* Indigo (IA) */
+      --indigo-1:     #6366F1;
+      --indigo-2:     #8B5CF6;
+      /* Cyan (Dev) */
+      --cyan-1:       #22D3EE;
+      --cyan-2:       #38BDF8;
+      /* Émeraude — EXCLUSIF validation client */
+      --emerald:      #10B981;
+      --emerald-soft: #34D399;
+
+      /* Gradients */
+      --g-flame:  linear-gradient(135deg, var(--flame-1), var(--flame-2));
+      --g-indigo: linear-gradient(135deg, var(--indigo-1), var(--indigo-2));
+      --g-cyan:   linear-gradient(135deg, var(--cyan-1), var(--cyan-2));
+      --g-emerald:linear-gradient(135deg, var(--emerald), var(--emerald-soft));
+
+      /* Type */
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Layout */
+      --maxw: 1180px;
+      --pad: clamp(1.25rem, 5vw, 4rem);
+      --radius: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       Reset / base
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--night);
+      color: var(--snow);
+      line-height: 1.6;
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    :focus-visible {
+      outline: 3px solid var(--indigo-2);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* =====================================================================
+       Typography helpers
+       ===================================================================== */
+    .serif { font-family: var(--serif); font-optical-sizing: auto; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+
+    .eyebrow {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6em;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px; height: 2px;
+      background: currentColor;
+      opacity: 0.6;
+    }
+
+    .text-gradient {
+      background: var(--g-flame);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .grad-indigo { background: var(--g-indigo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* =====================================================================
+       Sections
+       ===================================================================== */
+    .section {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(4.5rem, 9vh, 7rem) var(--pad);
+      overflow: hidden;
+    }
+    .section--paper { background: var(--paper); color: var(--ink); }
+    .section--night { background: var(--night); color: var(--snow); }
+    .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    /* =====================================================================
+       Buttons
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65em;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 1.02rem;
+      padding: 0.95em 1.7em;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+      background: var(--g-flame);
+      color: #fff;
+      box-shadow: 0 10px 30px -8px rgba(255, 107, 74, 0.6);
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 18px 44px -10px rgba(255, 107, 74, 0.7); }
+    .btn:active { transform: translateY(-1px); }
+    .btn svg { width: 1.1em; height: 1.1em; }
+
+    .btn--ghost {
+      background: transparent;
+      color: inherit;
+      box-shadow: none;
+      border: 1.5px solid currentColor;
+      opacity: 0.92;
+    }
+    .btn--ghost:hover { box-shadow: none; background: rgba(255,255,255,0.06); }
+    .section--paper .btn--ghost:hover { background: rgba(0,0,0,0.05); }
+
+    /* =====================================================================
+       HERO
+       ===================================================================== */
+    .hero { text-align: center; }
+    .hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      animation: float 14s ease-in-out infinite;
+    }
+    .glow--flame { width: 46vmax; height: 46vmax; left: -14vmax; top: -10vmax;
+      background: radial-gradient(circle, rgba(255,107,74,0.55), transparent 65%); }
+    .glow--indigo { width: 50vmax; height: 50vmax; right: -16vmax; bottom: -16vmax;
+      background: radial-gradient(circle, rgba(99,102,241,0.5), transparent 65%); animation-delay: -5s; }
+    .glow--cyan { width: 30vmax; height: 30vmax; right: 18vw; top: 8vh;
+      background: radial-gradient(circle, rgba(34,211,238,0.32), transparent 65%); animation-delay: -9s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(2vw, 3vh) scale(1.08); }
+    }
+    .hero__grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+    }
+    .hero .wrap { position: relative; z-index: 2; }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      margin: 0.5em 0 0.4em;
+    }
+    .hero__sub {
+      font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+      color: var(--snow-soft);
+      max-width: 40ch;
+      margin: 0 auto 2.4em;
+    }
+    .hero__cta { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+
+    /* Constellation of 4 agents */
+    .constellation {
+      position: relative;
+      max-width: 620px;
+      margin: 0 auto 2.6rem;
+    }
+    .constellation__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .constellation__lines path {
+      fill: none;
+      stroke: url(#lineGrad);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: var(--len, 600);
+      stroke-dashoffset: var(--len, 600);
+      animation: drawLine 1.8s var(--ease) 0.4s forwards;
+    }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+    .constellation__nodes {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: clamp(0.6rem, 3vw, 2rem);
+    }
+    .node {
+      display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
+      opacity: 0;
+      animation: popIn 0.7s var(--ease) forwards;
+      animation-delay: var(--pop, 0.6s);
+    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(0.85); } to { opacity: 1; transform: none; } }
+    .node__badge {
+      width: clamp(54px, 13vw, 76px); height: clamp(54px, 13vw, 76px);
+    }
+    .node__label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; color: var(--snow-soft); }
+
+    /* Avatar badge generic */
+    .avatar { display: block; }
+    .avatar--glow-indigo  { filter: drop-shadow(0 6px 18px rgba(99,102,241,0.55)); }
+    .avatar--glow-flame   { filter: drop-shadow(0 6px 18px rgba(255,107,74,0.5)); }
+    .avatar--glow-cyan    { filter: drop-shadow(0 6px 18px rgba(34,211,238,0.5)); }
+    .avatar--glow-emerald { filter: drop-shadow(0 6px 18px rgba(16,185,129,0.5)); }
+
+    /* Scroll cue */
+    .scroll-cue {
+      font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--snow-soft); display: inline-flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .scroll-cue__mouse {
+      width: 22px; height: 34px; border: 2px solid var(--snow-soft); border-radius: 12px;
+      position: relative;
+    }
+    .scroll-cue__mouse::after {
+      content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 3px; height: 7px; border-radius: 3px; background: var(--snow-soft);
+      animation: wheel 1.6s ease-in-out infinite;
+    }
+    @keyframes wheel { 0% { opacity: 0; transform: translate(-50%, 0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 12px); } }
+
+    /* =====================================================================
+       SECTION 2 — LE MESSAGE
+       ===================================================================== */
+    .message { text-align: center; }
+    .message h2 { font-size: clamp(2.1rem, 5.5vw, 4rem); max-width: 16ch; margin: 0.5em auto 1.3em; }
+    .message h2 em { font-style: normal; color: var(--flame-1); }
+
+    .points {
+      display: grid; gap: clamp(1.2rem, 3vw, 2.2rem);
+      grid-template-columns: 1fr; text-align: left;
+    }
+    .point {
+      display: flex; gap: 1.1rem; align-items: flex-start;
+      padding: 1.5rem 1.6rem;
+      background: #fff;
+      border: 1px solid var(--paper-2);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 34px -22px rgba(26,28,34,0.5);
+    }
+    .point__num {
+      flex: none;
+      width: 50px; height: 50px; border-radius: 14px;
+      display: grid; place-items: center;
+      font-family: var(--serif); font-weight: 600; font-size: 1.5rem; color: #fff;
+    }
+    .point:nth-child(1) .point__num { background: var(--g-flame); }
+    .point:nth-child(2) .point__num { background: var(--g-indigo); }
+    .point:nth-child(3) .point__num { background: var(--g-emerald); }
+    .point h3 { font-size: 1.3rem; margin-bottom: 0.25em; letter-spacing: -0.01em; }
+    .point p { color: var(--ink-soft); font-size: 0.98rem; }
+
+    .message__transition {
+      margin-top: clamp(2.4rem, 5vw, 3.6rem);
+      font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+      color: var(--ink-soft);
+    }
+    .message__transition span { color: var(--ink); font-style: normal; }
+
+    /* =====================================================================
+       SECTION 3 — L'ÉQUIPE
+       ===================================================================== */
+    .team__head { text-align: center; margin-bottom: clamp(2.4rem, 5vw, 3.6rem); }
+    .team__head h2 { font-size: clamp(2.1rem, 5vw, 3.8rem); margin: 0.4em 0 0.3em; }
+    .team__head p { color: var(--snow-soft); max-width: 46ch; margin-inline: auto; }
+
+    .team__grid {
+      display: grid; gap: clamp(1rem, 2.5vw, 1.6rem);
+      grid-template-columns: 1fr;
+    }
+
+    .agent {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 1.6rem 1.6rem 1.7rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.09);
+      cursor: pointer;
+      transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), background 0.45s var(--ease);
+      text-align: left;
+      overflow: hidden;
+    }
+    .agent::before {
+      content: ""; position: absolute; inset: 0; opacity: 0;
+      background: radial-gradient(120% 90% at 50% 0%, var(--agent-glow, transparent), transparent 60%);
+      transition: opacity 0.45s var(--ease);
+      pointer-events: none;
+    }
+    .agent:hover, .agent:focus-visible, .agent.is-open {
+      transform: translateY(-6px);
+      border-color: var(--agent-line, rgba(255,255,255,0.3));
+    }
+    .agent:hover::before, .agent:focus-visible::before, .agent.is-open::before { opacity: 0.5; }
+
+    .agent--po   { --agent-glow: rgba(99,102,241,0.35);  --agent-line: rgba(139,92,246,0.7); }
+    .agent--des  { --agent-glow: rgba(255,107,74,0.32);  --agent-line: rgba(255,107,74,0.7); }
+    .agent--dev  { --agent-glow: rgba(34,211,238,0.3);   --agent-line: rgba(34,211,238,0.7); }
+    .agent--qa   { --agent-glow: rgba(16,185,129,0.32);  --agent-line: rgba(16,185,129,0.7); }
+
+    .agent__top { display: flex; align-items: center; gap: 1rem; position: relative; z-index: 1; }
+    .agent__avatar { width: 64px; height: 64px; flex: none; }
+    .agent__role { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--snow-soft); }
+    .agent__name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+    .agent__mission { position: relative; z-index: 1; color: var(--snow-soft); margin-top: 1rem; font-size: 1.02rem; }
+
+    .agent__detail {
+      position: relative; z-index: 1;
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s var(--ease), margin-top 0.5s var(--ease), opacity 0.4s var(--ease);
+      opacity: 0; margin-top: 0;
+    }
+    .agent:hover .agent__detail,
+    .agent:focus-within .agent__detail,
+    .agent.is-open .agent__detail {
+      grid-template-rows: 1fr; opacity: 1; margin-top: 1.2rem;
+    }
+    .agent__detail-inner { overflow: hidden; }
+    .agent__detail ul { display: grid; gap: 0.6rem; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .agent__detail li { display: flex; gap: 0.65rem; align-items: flex-start; font-size: 0.95rem; color: var(--snow); }
+    .agent__detail li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--agent-line); }
+
+    .agent__hint {
+      position: absolute; top: 1.3rem; right: 1.3rem; z-index: 1;
+      font-size: 0.72rem; color: var(--snow-soft); opacity: 0.7;
+      display: inline-flex; align-items: center; gap: 0.3em;
+      transition: opacity 0.3s var(--ease);
+    }
+    .agent:hover .agent__hint, .agent.is-open .agent__hint, .agent:focus-within .agent__hint { opacity: 0; }
+
+    /* =====================================================================
+       SECTION 4 — LE WORKFLOW
+       ===================================================================== */
+    .workflow { min-height: auto; padding-bottom: clamp(5rem, 10vh, 8rem); }
+    .workflow__head { text-align: center; margin-bottom: clamp(3rem, 7vh, 5rem); }
+    .workflow__head h2 { font-size: clamp(2.1rem, 5vw, 3.8rem); margin: 0.4em 0 0.3em; }
+    .workflow__head p { color: var(--ink-soft); max-width: 48ch; margin-inline: auto; }
+
+    .timeline { position: relative; max-width: 940px; margin: 0 auto; }
+
+    /* Fil conducteur SVG */
+    .timeline__thread {
+      position: absolute; top: 0; bottom: 0; left: 31px;
+      width: 4px; height: 100%;
+      overflow: visible; z-index: 0;
+    }
+    .thread-track { stroke: var(--paper-2); stroke-width: 4; fill: none; }
+    .thread-progress {
+      stroke: url(#threadGrad); stroke-width: 4; fill: none; stroke-linecap: round;
+    }
+
+    .steps { position: relative; z-index: 1; display: grid; gap: clamp(2.2rem, 5vh, 3.6rem); }
+
+    .step { position: relative; padding-left: 84px; }
+    .step__node {
+      position: absolute; left: 0; top: 0;
+      width: 66px; height: 66px;
+      display: grid; place-items: center;
+    }
+    .step__dot {
+      width: 56px; height: 56px; border-radius: 18px;
+      display: grid; place-items: center;
+      color: #fff; box-shadow: 0 10px 26px -10px rgba(0,0,0,0.4);
+      position: relative; z-index: 2;
+      background: var(--g-indigo);
+      transition: transform 0.5s var(--ease);
+    }
+    .step__dot svg { width: 28px; height: 28px; }
+    .step--idea   .step__dot { background: var(--g-flame); }
+    .step--po     .step__dot { background: var(--g-indigo); }
+    .step--design .step__dot { background: var(--g-flame); }
+    .step--dev    .step__dot { background: var(--g-cyan); }
+    .step--qa     .step__dot { background: var(--g-emerald); }
+    .step--done   .step__dot { background: linear-gradient(135deg, var(--indigo-1), var(--flame-1)); }
+
+    /* Validation gates — distinct: emerald diamond + pulse */
+    .step--gate .step__dot {
+      background: var(--g-emerald);
+      border-radius: 16px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 4px rgba(16,185,129,0.18), 0 10px 26px -8px rgba(16,185,129,0.55);
+    }
+    .step--gate .step__dot svg { transform: rotate(-45deg); }
+    .step--gate .step__node::before,
+    .step--gate .step__node::after {
+      content: ""; position: absolute; inset: 5px;
+      border: 2px solid var(--emerald); border-radius: 16px;
+      transform: rotate(45deg);
+      animation: pulseRing 2.4s ease-out infinite;
+      z-index: 1;
+    }
+    .step--gate .step__node::after { animation-delay: 1.2s; }
+    @keyframes pulseRing {
+      0% { opacity: 0.7; transform: rotate(45deg) scale(0.85); }
+      100% { opacity: 0; transform: rotate(45deg) scale(1.7); }
+    }
+
+    .step__card {
+      background: #fff;
+      border: 1px solid var(--paper-2);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 18px 40px -28px rgba(26,28,34,0.6);
+    }
+    .step--gate .step__card {
+      border-color: rgba(16,185,129,0.4);
+      background: linear-gradient(180deg, #fff, #F0FBF6);
+      box-shadow: 0 18px 44px -26px rgba(16,185,129,0.5);
+    }
+    .step__index { font-family: var(--serif); font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); }
+    .step--gate .step__index { color: var(--emerald); }
+    .step__title { font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 600; margin: 0.15em 0 0.4em; letter-spacing: -0.01em; }
+    .step__card p { color: var(--ink-soft); font-size: 1rem; }
+
+    .gate-badge {
+      display: inline-flex; align-items: center; gap: 0.45em;
+      background: var(--g-emerald); color: #fff;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4em 0.85em; border-radius: 999px; margin-bottom: 0.7rem;
+    }
+    .gate-badge svg { width: 14px; height: 14px; }
+
+    /* step reveal */
+    .step { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .step.in-view { opacity: 1; transform: none; }
+
+    /* =====================================================================
+       SECTION 5 — POURQUOI Y CROIRE
+       ===================================================================== */
+    .why__head { text-align: center; margin-bottom: clamp(2.6rem, 6vh, 4rem); }
+    .why__head h2 { font-size: clamp(2.1rem, 5vw, 3.8rem); margin: 0.4em auto 0.3em; max-width: 18ch; }
+    .why__head p { color: var(--snow-soft); max-width: 44ch; margin-inline: auto; }
+
+    .why__grid { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); grid-template-columns: 1fr; }
+    .why-card {
+      border-radius: var(--radius);
+      padding: 1.8rem 1.7rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.09);
+      position: relative; overflow: hidden;
+    }
+    .why-card__icon {
+      width: 54px; height: 54px; border-radius: 15px;
+      display: grid; place-items: center; color: #fff; margin-bottom: 1.1rem;
+    }
+    .why-card__icon svg { width: 26px; height: 26px; }
+    .why-card--1 .why-card__icon { background: var(--g-emerald); }
+    .why-card--2 .why-card__icon { background: var(--g-indigo); }
+    .why-card--3 .why-card__icon { background: var(--g-flame); }
+    .why-card--4 .why-card__icon { background: var(--g-cyan); }
+    .why-card h3 { font-size: 1.4rem; margin-bottom: 0.4em; }
+    .why-card p { color: var(--snow-soft); font-size: 0.98rem; }
+
+    /* =====================================================================
+       SECTION 6 — CTA FINAL
+       ===================================================================== */
+    .cta { text-align: center; }
+    .cta__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.7; }
+    .cta .wrap { position: relative; z-index: 1; }
+    .cta h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); max-width: 15ch; margin: 0.4em auto 0.5em; }
+    .cta__sub { font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--ink-soft); max-width: 38ch; margin: 0 auto 2.4em; }
+    .cta__spark { display: inline-block; }
+
+    footer {
+      padding: 2.5rem var(--pad); text-align: center;
+      background: var(--paper); color: var(--ink-soft);
+      font-size: 0.85rem; border-top: 1px solid var(--paper-2);
+    }
+    footer strong { color: var(--ink); font-family: var(--serif); }
+
+    /* =====================================================================
+       Progress bar (top)
+       ===================================================================== */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: var(--g-flame); z-index: 50;
+      transition: width 0.1s linear;
+    }
+
+    /* =====================================================================
+       Responsive
+       ===================================================================== */
+    @media (min-width: 720px) {
+      .points { grid-template-columns: repeat(3, 1fr); }
+      .point { flex-direction: column; }
+      .team__grid { grid-template-columns: repeat(2, 1fr); }
+      .why__grid { grid-template-columns: repeat(2, 1fr); }
+      .step { padding-left: 100px; }
+    }
+    @media (min-width: 1024px) {
+      .team__grid { grid-template-columns: repeat(4, 1fr); }
+      .agent { padding: 1.8rem 1.5rem; }
+      .agent__top { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+      /* Alternate workflow sides on wide screens */
+      .timeline__thread { left: 50%; transform: translateX(-50%); }
+      .steps { gap: 0; }
+      .step { padding-left: 0; width: 50%; box-sizing: border-box; }
+      .step__node { left: auto; }
+      .step:nth-child(odd) { margin-left: auto; padding-left: 60px; }
+      .step:nth-child(odd) .step__node { left: -33px; }
+      .step:nth-child(even) { padding-right: 60px; text-align: right; }
+      .step:nth-child(even) .step__node { left: auto; right: -33px; }
+      .step:nth-child(even) .gate-badge,
+      .step:nth-child(even) .step__index { flex-direction: row-reverse; }
+      .step:not(:first-child) { margin-top: -2.5rem; }
+      .step:nth-child(even) .step__detail { margin-left: auto; }
+    }
+
+    /* =====================================================================
+       Reduced motion
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .reveal, .step { opacity: 1 !important; transform: none !important; }
+      .glow { animation: none; }
+      .constellation__lines path { stroke-dashoffset: 0 !important; }
+      .node { opacity: 1 !important; }
+    }
+
+    /* =====================================================================
+       Print
+       ===================================================================== */
+    @media print {
+      :root { --pad: 1.5cm; }
+      body { background: #fff !important; color: #000 !important; }
+      .section { min-height: auto !important; page-break-inside: avoid; padding: 1cm 0; color: #000 !important; background: #fff !important; }
+      .section--night, .section--paper { background: #fff !important; color: #000 !important; }
+      .hero__bg, .cta__bg, .progress, .scroll-cue, .constellation__lines, .agent__hint { display: none !important; }
+      .reveal, .step { opacity: 1 !important; transform: none !important; }
+      .agent__detail { grid-template-rows: 1fr !important; opacity: 1 !important; margin-top: 1rem !important; }
+      h1, h2, h3 { color: #000 !important; }
+      .point, .step__card, .agent, .why-card { border: 1px solid #ccc !important; box-shadow: none !important; background: #fff !important; }
+      .text-gradient, .grad-indigo { -webkit-text-fill-color: #FF6B4A; color: #FF6B4A !important; }
+      .thread-progress { stroke: #000 !important; }
+      a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ===========================================================
+       SVG sprite : gradients + glyphes réutilisables
+       =========================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-flame" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FF6B4A"/><stop offset="1" stop-color="#FFA94D"/>
+      </linearGradient>
+      <linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#8B5CF6"/>
+      </linearGradient>
+      <linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#38BDF8"/>
+      </linearGradient>
+      <linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#34D399"/>
+      </linearGradient>
+      <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#FF6B4A"/>
+        <stop offset="0.5" stop-color="#8B5CF6"/>
+        <stop offset="1" stop-color="#22D3EE"/>
+      </linearGradient>
+      <linearGradient id="threadGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF6B4A"/>
+        <stop offset="0.45" stop-color="#8B5CF6"/>
+        <stop offset="0.75" stop-color="#22D3EE"/>
+        <stop offset="1" stop-color="#10B981"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main>
+    <!-- ===================================================================
+         SECTION 1 — HERO
+         =================================================================== -->
+    <section class="section section--night hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="glow glow--flame"></span>
+        <span class="glow glow--indigo"></span>
+        <span class="glow glow--cyan"></span>
+        <div class="hero__grid"></div>
+      </div>
+
+      <div class="wrap">
+        <p class="eyebrow text-gradient">Workflow multi-agents IA</p>
+
+        <!-- Constellation des 4 agents connectés -->
+        <div class="constellation" role="img" aria-label="Les quatre agents IA — Product Owner, Designer, Développeur et QA — connectés entre eux.">
+          <svg class="constellation__lines" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+            <path style="--len:620" d="M70 45 C 180 12, 240 12, 300 45 S 420 78, 530 45" />
+          </svg>
+          <div class="constellation__nodes">
+            <span class="node" style="--pop:0.5s">
+              <svg class="node__badge avatar avatar--glow-indigo" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="8" y="8" width="64" height="64" rx="22" fill="url(#g-indigo)"/>
+                <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="29" y="24" width="22" height="32" rx="4"/>
+                  <path d="M34 33h12M34 40h12M34 47h7"/>
+                </g>
+              </svg>
+              <span class="node__label">Product Owner</span>
+            </span>
+            <span class="node" style="--pop:0.7s">
+              <svg class="node__badge avatar avatar--glow-flame" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="8" y="8" width="64" height="64" rx="22" fill="url(#g-flame)"/>
+                <path d="M40 22 L44.5 35.5 L58 40 L44.5 44.5 L40 58 L35.5 44.5 L22 40 L35.5 35.5 Z" fill="#fff"/>
+              </svg>
+              <span class="node__label">Designer</span>
+            </span>
+            <span class="node" style="--pop:0.9s">
+              <svg class="node__badge avatar avatar--glow-cyan" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="8" y="8" width="64" height="64" rx="22" fill="url(#g-cyan)"/>
+                <g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M34 30 L25 40 L34 50"/>
+                  <path d="M46 30 L55 40 L46 50"/>
+                </g>
+              </svg>
+              <span class="node__label">Développeur</span>
+            </span>
+            <span class="node" style="--pop:1.1s">
+              <svg class="node__badge avatar avatar--glow-emerald" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="8" y="8" width="64" height="64" rx="22" fill="url(#g-emerald)"/>
+                <path d="M29 41 L37 49 L52 31" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="node__label">QA</span>
+            </span>
+          </div>
+        </div>
+
+        <h1 id="hero-title">Votre idée mérite d'exister.<br><span class="text-gradient">On s'occupe du reste.</span></h1>
+        <p class="hero__sub">Une équipe d'agents IA qui développe votre produit de A à Z — avec votre validation à chaque étape.</p>
+
+        <div class="hero__cta">
+          <a class="btn" href="#equipe" data-scroll>
+            Voir comment ça marche
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div style="position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%); z-index:2;">
+        <span class="scroll-cue" aria-hidden="true">
+          <span class="scroll-cue__mouse"></span>
+          Défilez
+        </span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2 — LE MESSAGE
+         =================================================================== -->
+    <section class="section section--paper message" id="message" aria-labelledby="message-title">
+      <div class="wrap">
+        <p class="eyebrow text-gradient reveal">Accessible à tous</p>
+        <h2 id="message-title" class="reveal" style="--delay:80ms">Pas d'équipe de développement&nbsp;?<br><em>Pas de problème.</em></h2>
+
+        <ul class="points">
+          <li class="point reveal" style="--delay:120ms">
+            <span class="point__num">1</span>
+            <div>
+              <h3>Vous avez une idée</h3>
+              <p>Tout part de là. Exprimez votre besoin, simplement, avec vos mots.</p>
+            </div>
+          </li>
+          <li class="point reveal" style="--delay:240ms">
+            <span class="point__num">2</span>
+            <div>
+              <h3>On la transforme en produit</h3>
+              <p>Specs, design, code, tests&nbsp;: chaque expertise est couverte de bout en bout.</p>
+            </div>
+          </li>
+          <li class="point reveal" style="--delay:360ms">
+            <span class="point__num">3</span>
+            <div>
+              <h3>Vous validez à chaque étape</h3>
+              <p>Vous gardez le contrôle. Rien n'avance sans votre accord.</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="message__transition reveal" style="--delay:200ms">Voici <span>l'équipe qui s'occupe de tout.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3 — L'ÉQUIPE
+         =================================================================== -->
+    <section class="section section--night" id="equipe" aria-labelledby="equipe-title">
+      <div class="wrap">
+        <div class="team__head">
+          <p class="eyebrow grad-indigo reveal">Quatre experts dédiés</p>
+          <h2 id="equipe-title" class="reveal" style="--delay:80ms">L'équipe qui donne vie à votre idée</h2>
+          <p class="reveal" style="--delay:160ms">Quatre agents IA spécialisés, chacun expert de son domaine. Survolez ou touchez une carte pour en savoir plus.</p>
+        </div>
+
+        <div class="team__grid">
+          <!-- PO -->
+          <div class="agent agent--po reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Product Owner. Il transforme votre idée en plan d'action détaillé. Activer pour plus de détails." style="--delay:60ms">
+            <span class="agent__hint" aria-hidden="true">détails
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <div class="agent__top">
+              <svg class="agent__avatar avatar avatar--glow-indigo" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="6" y="6" width="68" height="68" rx="22" fill="url(#g-indigo)"/>
+                <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="28" y="22" width="24" height="36" rx="4"/>
+                  <path d="M34 32h12M34 40h12M34 48h7"/>
+                </g>
+              </svg>
+              <div>
+                <p class="agent__role">Product Owner</p>
+                <p class="agent__name">Le stratège</p>
+              </div>
+            </div>
+            <p class="agent__mission">Il transforme votre idée en plan d'action détaillé.</p>
+            <div class="agent__detail"><div class="agent__detail-inner"><ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Écrit les spécifications fonctionnelles</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Définit les critères de qualité vérifiables</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Source de vérité du projet</li>
+            </ul></div></div>
+          </div>
+
+          <!-- Designer -->
+          <div class="agent agent--des reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Designer. Il donne vie à votre idée visuellement. Activer pour plus de détails." style="--delay:140ms">
+            <span class="agent__hint" aria-hidden="true">détails
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <div class="agent__top">
+              <svg class="agent__avatar avatar avatar--glow-flame" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="6" y="6" width="68" height="68" rx="22" fill="url(#g-flame)"/>
+                <path d="M40 20 L45 35 L60 40 L45 45 L40 60 L35 45 L20 40 L35 35 Z" fill="#fff"/>
+              </svg>
+              <div>
+                <p class="agent__role">Designer</p>
+                <p class="agent__name">Le créatif</p>
+              </div>
+            </div>
+            <p class="agent__mission">Il donne vie à votre idée visuellement.</p>
+            <div class="agent__detail"><div class="agent__detail-inner"><ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Crée les maquettes et l'interface utilisateur</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Définit la direction artistique</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>S'assure que c'est beau ET utilisable</li>
+            </ul></div></div>
+          </div>
+
+          <!-- Développeur -->
+          <div class="agent agent--dev reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Développeur. Il construit le produit, ligne par ligne. Activer pour plus de détails." style="--delay:220ms">
+            <span class="agent__hint" aria-hidden="true">détails
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <div class="agent__top">
+              <svg class="agent__avatar avatar avatar--glow-cyan" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="6" y="6" width="68" height="68" rx="22" fill="url(#g-cyan)"/>
+                <g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M33 28 L23 40 L33 52"/>
+                  <path d="M47 28 L57 40 L47 52"/>
+                </g>
+              </svg>
+              <div>
+                <p class="agent__role">Développeur</p>
+                <p class="agent__name">Le bâtisseur</p>
+              </div>
+            </div>
+            <p class="agent__mission">Il construit le produit, ligne par ligne.</p>
+            <div class="agent__detail"><div class="agent__detail-inner"><ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Code la feature à partir des specs et maquettes</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Écrit du code propre, testé et documenté</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Travaille via Claude Code (IA de programmation)</li>
+            </ul></div></div>
+          </div>
+
+          <!-- QA -->
+          <div class="agent agent--qa reveal" tabindex="0" role="button" aria-expanded="false" aria-label="QA. Il vérifie que tout fonctionne parfaitement. Activer pour plus de détails." style="--delay:300ms">
+            <span class="agent__hint" aria-hidden="true">détails
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <div class="agent__top">
+              <svg class="agent__avatar avatar avatar--glow-emerald" viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="6" y="6" width="68" height="68" rx="22" fill="url(#g-emerald)"/>
+                <path d="M27 41 L36 50 L53 30" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <p class="agent__role">QA</p>
+                <p class="agent__name">Le garant</p>
+              </div>
+            </div>
+            <p class="agent__mission">Il vérifie que tout fonctionne parfaitement.</p>
+            <div class="agent__detail"><div class="agent__detail-inner"><ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Teste chaque feature de bout en bout</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Vérifie les cas limites et la qualité</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>S'assure de la conformité aux specs</li>
+            </ul></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4 — LE WORKFLOW
+         =================================================================== -->
+    <section class="section section--paper workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="workflow__head">
+          <p class="eyebrow text-gradient reveal">Le parcours de votre idée</p>
+          <h2 id="workflow-title" class="reveal" style="--delay:80ms">De l'idée au produit, étape par étape</h2>
+          <p class="reveal" style="--delay:160ms">Suivez le fil&nbsp;: à chaque jalon vert, c'est à vous de valider. Vous restez aux commandes du début à la fin.</p>
+        </div>
+
+        <div class="timeline">
+          <svg class="timeline__thread" id="thread" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path class="thread-track" d="M2 0 V1000" />
+            <path class="thread-progress" id="threadProgress" d="M2 0 V1000" />
+          </svg>
+
+          <div class="steps">
+            <!-- 1 -->
+            <article class="step step--idea" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="step__index">Étape 1</span>
+                <h3 class="step__title">Votre idée</h3>
+                <p>Tout commence par vous. Vous exprimez votre besoin, simplement, en mots.</p>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="step step--po" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="step__index">Étape 2</span>
+                <h3 class="step__title">Spécification</h3>
+                <p>Le Product Owner transforme votre idée en spécification fonctionnelle détaillée.</p>
+              </div>
+            </article>
+
+            <!-- 3 — VALIDATION -->
+            <article class="step step--gate" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="gate-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Validation #1</span>
+                <h3 class="step__title">À vous de valider</h3>
+                <p>Vous validez la spécification ou l'ajustez. Un point de contrôle&nbsp;: rien ne continue sans votre accord.</p>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="step step--design" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="step__index">Étape 4</span>
+                <h3 class="step__title">Design</h3>
+                <p>Le Designer crée les maquettes de l'interface — belles et faciles à utiliser.</p>
+              </div>
+            </article>
+
+            <!-- 5 — VALIDATION -->
+            <article class="step step--gate" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="gate-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Validation #2</span>
+                <h3 class="step__title">À vous de valider</h3>
+                <p>Vous validez le design ou l'ajustez. Vous voyez à quoi ressemblera votre produit avant la moindre ligne de code.</p>
+              </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="step step--dev" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="step__index">Étape 6</span>
+                <h3 class="step__title">Développement</h3>
+                <p>Le Développeur code votre produit via Claude Code, à partir des specs et des maquettes.</p>
+              </div>
+            </article>
+
+            <!-- 7 -->
+            <article class="step step--qa" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="step__index">Étape 7</span>
+                <h3 class="step__title">Tests &amp; qualité</h3>
+                <p>Le QA teste tout selon les critères d'acceptation définis dès le départ par le Product Owner.</p>
+              </div>
+            </article>
+
+            <!-- 8 -->
+            <article class="step step--done" data-step>
+              <div class="step__node"><span class="step__dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>
+              </span></div>
+              <div class="step__card">
+                <span class="step__index">Étape 8</span>
+                <h3 class="step__title">Livraison</h3>
+                <p>Votre idée est maintenant un produit. Fin du parcours — début de votre aventure.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5 — POURQUOI Y CROIRE
+         =================================================================== -->
+    <section class="section section--night" id="pourquoi" aria-labelledby="pourquoi-title">
+      <div class="wrap">
+        <div class="why__head">
+          <p class="eyebrow grad-indigo reveal">En toute confiance</p>
+          <h2 id="pourquoi-title" class="reveal" style="--delay:80ms">Pourquoi vous pouvez y croire</h2>
+          <p class="reveal" style="--delay:160ms">Pas de promesses chiffrées. Juste une méthode claire, transparente et conçue pour vous garder aux commandes.</p>
+        </div>
+
+        <div class="why__grid">
+          <div class="why-card why-card--1 reveal" style="--delay:60ms">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <h3>Vous validez à chaque étape</h3>
+            <p>Aucun développement à l'aveugle. À chaque jalon, vous validez ou ajustez&nbsp;: vous gardez le contrôle.</p>
+          </div>
+          <div class="why-card why-card--2 reveal" style="--delay:160ms">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.5 5.7 21l2.3-7.1-6-4.5h7.6z"/></svg></span>
+            <h3>Chaque agent est spécialiste</h3>
+            <p>Une expertise pointue à chaque étape&nbsp;: stratégie, design, code, qualité. Personne ne fait le métier d'un autre.</p>
+          </div>
+          <div class="why-card why-card--3 reveal" style="--delay:260ms">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+            <h3>Tout est tracé par écrit</h3>
+            <p>Specs, critères, tests&nbsp;: rien n'est implicite. Chaque décision est documentée et consultable.</p>
+          </div>
+          <div class="why-card why-card--4 reveal" style="--delay:360ms">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+            <h3>De l'idée au produit, sans friction</h3>
+            <p>Aucune coordination d'équipe humaine à gérer. Le parcours s'enchaîne, fluide, de bout en bout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6 — CTA FINAL
+         =================================================================== -->
+    <section class="section section--paper cta" id="contact" aria-labelledby="cta-title">
+      <div class="cta__bg" aria-hidden="true">
+        <span class="glow glow--flame" style="opacity:0.28"></span>
+        <span class="glow glow--indigo" style="opacity:0.22"></span>
+      </div>
+      <div class="wrap">
+        <span class="cta__spark reveal" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 80 80"><path d="M40 16 L46 34 L64 40 L46 46 L40 64 L34 46 L16 40 L34 34 Z" fill="url(#g-flame)"/></svg>
+        </span>
+        <h2 id="cta-title" class="reveal" style="--delay:80ms">Et si on donnait vie à votre idée&nbsp;?</h2>
+        <p class="cta__sub reveal" style="--delay:160ms">Parlons-en simplement. Pas de jargon, pas de pression&nbsp;: juste votre idée et la meilleure façon de la concrétiser.</p>
+        <div class="reveal" style="--delay:240ms">
+          <a class="btn" href="mailto:contact@example.com?subject=Je%20veux%20concr%C3%A9tiser%20mon%20id%C3%A9e">
+            Parlons-en
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Votre idée mérite d'exister.</strong> — Workflow multi-agents IA · Conçu pour les porteurs d'idées.</p>
+  </footer>
+
+  <!-- ===========================================================
+       JS — Intersection Observer, fil conducteur, interactions
+       =========================================================== -->
+  <script>
+    (function () {
+      "use strict";
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---- Reveal on scroll ---- */
+      var revealEls = document.querySelectorAll(".reveal, .step");
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in-view");
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("in-view"); });
+      }
+
+      /* ---- Smooth scroll to team (CTA hero) ---- */
+      document.querySelectorAll('[data-scroll]').forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          var target = document.querySelector(a.getAttribute("href"));
+          if (target) {
+            ev.preventDefault();
+            target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          }
+        });
+      });
+
+      /* ---- Agent cards : tap/keyboard toggle ---- */
+      document.querySelectorAll(".agent").forEach(function (card) {
+        function toggle() {
+          var open = card.classList.toggle("is-open");
+          card.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      });
+
+      /* ---- Fil conducteur : draw on scroll + top progress bar ---- */
+      var thread = document.getElementById("threadProgress");
+      var timeline = document.querySelector(".timeline");
+      var progressBar = document.getElementById("progress");
+      var threadLen = 0;
+
+      function measure() {
+        if (thread) { threadLen = thread.getTotalLength(); thread.style.strokeDasharray = threadLen; }
+      }
+
+      function onScroll() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var scrolled = window.scrollY;
+        if (progressBar) progressBar.style.width = (docH > 0 ? (scrolled / docH) * 100 : 0) + "%";
+
+        if (thread && timeline && threadLen) {
+          if (reduceMotion) { thread.style.strokeDashoffset = 0; return; }
+          var rect = timeline.getBoundingClientRect();
+          var vh = window.innerHeight;
+          var trigger = vh * 0.72;                 // ligne de déclenchement
+          var traveled = trigger - rect.top;
+          var p = traveled / rect.height;
+          p = Math.max(0, Math.min(1, p));
+          thread.style.strokeDashoffset = threadLen * (1 - p);
+        }
+      }
+
+      var ticking = false;
+      function requestScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+          ticking = true;
+        }
+      }
+
+      measure();
+      if (reduceMotion && thread) { thread.style.strokeDasharray = threadLen; thread.style.strokeDashoffset = 0; }
+      onScroll();
+      window.addEventListener("scroll", requestScroll, { passive: true });
+      window.addEventListener("resize", function () { measure(); onScroll(); });
+      window.addEventListener("load", function () { measure(); onScroll(); });
+    })();
+  </script>
+</body>
+</html>

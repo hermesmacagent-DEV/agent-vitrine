@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Votre idée mérite d'exister — Workflow Multi-Agents IA</title>
+<meta name="description" content="Vous avez une idée mais pas d'équipe technique ? Une équipe d'agents IA spécialisés transforme votre idée en produit fini, avec votre validation à chaque étape.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Votre idée mérite d'exister. On s'occupe du reste.">
+<meta property="og:description" content="Une équipe d'agents IA — Product Owner, Designer, Développeur, QA — qui transforme votre idée en produit, de A à Z, avec votre validation à chaque étape.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:locale" content="fr_FR">
+
+<!-- Google Fonts : Fraunces (titres) + Inter (corps) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F7F5F0;     /* blanc papier chaud */
+  --ink:#1A1A2E;       /* encre */
+  --night:#0A0E1A;     /* nuit profonde */
+  --flame-1:#FF6B4A;   /* flamme */
+  --flame-2:#FFA94D;
+  --indigo-1:#6366F1;  /* dimension IA */
+  --indigo-2:#8B5CF6;
+  --cyan:#22D3EE;      /* dev */
+  --emerald:#10B981;   /* validation client EXCLUSIF */
+  --paper-soft:rgba(247,245,240,.65);
+  --night-soft:rgba(247,245,240,.60);
+
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--night);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+/* ====== SECTIONS PLEIN ÉCRAN ====== */
+.section{
+  min-height:100dvh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(2rem,6vw,6rem) clamp(1.25rem,5vw,4rem);
+  position:relative;
+  overflow:hidden;
+}
+.section--dark{background:var(--night);color:var(--paper)}
+.section--paper{background:var(--paper);color:var(--ink)}
+
+.inner{width:100%;max-width:1100px;margin:0 auto;position:relative;z-index:2}
+.center{text-align:center}
+
+/* Typo */
+.eyebrow{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:clamp(.7rem,1.6vw,.82rem);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  opacity:.75;
+  margin-bottom:1.25rem;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:600}
+h2{font-size:clamp(1.9rem,5.2vw,3.6rem)}
+h3{font-size:clamp(1.2rem,2.6vw,1.6rem)}
+p{font-size:clamp(1rem,2.2vw,1.22rem);line-height:1.6;font-weight:400}
+.lead{font-size:clamp(1.1rem,2.6vw,1.45rem);line-height:1.55;max-width:42ch;margin:0 auto}
+
+.flame-text{background:linear-gradient(120deg,var(--flame-1),var(--flame-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.indigo-text{background:linear-gradient(120deg,var(--indigo-1),var(--indigo-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.emerald-text{color:var(--emerald)}
+
+/* ====== REVEAL AU SCROLL ====== */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.18s}
+.reveal.d3{transition-delay:.28s}
+.reveal.d4{transition-delay:.38s}
+.reveal.d5{transition-delay:.48s}
+
+/* ====== BOUTONS ====== */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-weight:600;font-size:1rem;
+  padding:.95rem 1.9rem;border-radius:100px;border:0;cursor:pointer;
+  text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.btn-flame{background:linear-gradient(120deg,var(--flame-1),var(--flame-2));color:#fff;box-shadow:0 8px 30px rgba(255,107,74,.35)}
+.btn-flame:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,107,74,.5)}
+.btn-ghost{background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.85}
+.btn-ghost:hover{opacity:1;transform:translateY(-2px)}
+.scroll-cue{margin-top:2.5rem;display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.scroll-cue .arrow{width:1px;height:34px;background:linear-gradient(var(--flame-1),transparent);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-8px)}50%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+/* ====== HERO ====== */
+#hero .glow{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(60% 50% at 50% 38%,rgba(99,102,241,.22),transparent 70%),
+    radial-gradient(40% 40% at 70% 70%,rgba(255,107,74,.18),transparent 70%);
+}
+.hero-agents{display:flex;justify-content:center;gap:clamp(1rem,4vw,2.6rem);margin:2.6rem 0 1rem;flex-wrap:wrap}
+.hero-agents .ag{width:clamp(54px,9vw,76px);height:clamp(54px,9vw,76px)}
+.hero-link line{stroke:rgba(247,245,240,.18);stroke-width:1.5}
+
+/* ====== SECTION 2 — 3 points ====== */
+.three{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:3rem}
+.point{
+  background:var(--paper);border:1px solid rgba(26,26,46,.08);border-radius:22px;
+  padding:2rem 1.8rem;text-align:left;box-shadow:0 10px 40px rgba(26,26,46,.05);
+  display:flex;gap:1.2rem;align-items:flex-start;
+}
+.point .num{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:1.3rem;color:#fff;
+}
+.point:nth-child(1) .num{background:linear-gradient(135deg,var(--flame-1),var(--flame-2))}
+.point:nth-child(2) .num{background:linear-gradient(135deg,var(--indigo-1),var(--indigo-2))}
+.point:nth-child(3) .num{background:linear-gradient(135deg,var(--emerald),#34D399)}
+.point h3{margin-bottom:.35rem}
+.point p{font-size:1rem;opacity:.72}
+
+/* ====== SECTION 3 — AGENTS ====== */
+.agents-grid{display:grid;grid-template-columns:1fr;gap:1.3rem;margin-top:3rem}
+.agent-card{
+  position:relative;border-radius:24px;padding:2rem 1.8rem;cursor:pointer;
+  background:rgba(247,245,240,.04);border:1px solid rgba(247,245,240,.10);
+  transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease);
+  outline:none;
+}
+.agent-card:hover,.agent-card:focus-visible,.agent-card.open{
+  transform:translateY(-6px);border-color:var(--ac);background:rgba(247,245,240,.07);
+}
+.agent-head{display:flex;align-items:center;gap:1.1rem}
+.agent-head .ico{width:58px;height:58px;flex:0 0 auto}
+.agent-role{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.agent-tag{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.agent-mission{margin-top:1.1rem;font-size:1.02rem;opacity:.82;line-height:1.5}
+.agent-detail{
+  max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .5s var(--ease),opacity .4s var(--ease),margin .4s var(--ease);
+  margin-top:0;
+}
+.agent-card:hover .agent-detail,.agent-card:focus-visible .agent-detail,.agent-card.open .agent-detail{
+  max-height:260px;opacity:1;margin-top:1.3rem;
+}
+.agent-detail ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.agent-detail li{display:flex;gap:.6rem;align-items:flex-start;font-size:.96rem;opacity:.86;line-height:1.45}
+.agent-detail li::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-top:.5rem}
+
+/* ====== SECTION 4 — WORKFLOW ====== */
+#workflow{min-height:auto;padding-bottom:6rem}
+.wf-head{position:sticky;top:0;padding:clamp(3rem,8vh,6rem) 1rem 2rem;text-align:center;z-index:5}
+.wf-track{position:relative;max-width:760px;margin:0 auto;padding:2rem 0}
+.wf-line{position:absolute;left:33px;top:0;bottom:0;width:3px;z-index:0}
+.wf-line svg{height:100%;width:3px}
+.wf-line path{
+  stroke:url(#thread);stroke-width:3;fill:none;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+}
+@media(min-width:760px){.wf-line{left:50%;transform:translateX(-50%)}}
+.wf-step{
+  position:relative;display:flex;gap:1.4rem;align-items:flex-start;
+  padding:1.4rem 0;z-index:2;
+}
+.wf-dot{
+  flex:0 0 auto;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  background:var(--night);border:2px solid rgba(247,245,240,.18);
+  font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--paper);
+  transition:border-color .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease);
+}
+.wf-step.in .wf-dot{transform:scale(1)}
+.wf-body{padding-top:.5rem}
+.wf-kind{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.6;margin-bottom:.35rem}
+.wf-step h3{font-size:1.25rem;margin-bottom:.3rem}
+.wf-body p{font-size:.98rem;opacity:.74;max-width:46ch}
+/* étapes production : couleur d'accent par agent */
+.wf-step[data-c="flame"]  .wf-dot{border-color:var(--flame-1)}
+.wf-step[data-c="indigo"] .wf-dot{border-color:var(--indigo-1)}
+.wf-step[data-c="cyan"]   .wf-dot{border-color:var(--cyan)}
+.wf-step[data-c="emerald-q"] .wf-dot{border-color:var(--emerald)}
+/* VALIDATION client : identité visuelle distincte, émeraude clignotant */
+.wf-step.validation .wf-dot{
+  border-color:var(--emerald);background:rgba(16,185,129,.10);
+  border-width:3px;border-radius:18px;color:var(--emerald);
+}
+.wf-step.validation.in .wf-dot{animation:pulse 1.8s var(--ease) infinite}
+.wf-step.validation .wf-kind{color:var(--emerald);opacity:1}
+.wf-step.validation h3{color:var(--emerald)}
+.wf-badge{display:inline-block;margin-top:.6rem;font-size:.72rem;font-weight:600;color:var(--emerald);border:1px solid rgba(16,185,129,.5);border-radius:100px;padding:.25rem .8rem}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 14px rgba(16,185,129,0)}}
+
+/* ====== SECTION 5 — ARGUMENTS ====== */
+.args{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:3rem}
+.arg{
+  background:var(--paper);border:1px solid rgba(26,26,46,.07);border-radius:20px;
+  padding:1.8rem;text-align:left;box-shadow:0 8px 30px rgba(26,26,46,.04);
+}
+.arg .ico{width:42px;height:42px;margin-bottom:1rem}
+.arg h3{font-size:1.18rem;margin-bottom:.5rem}
+.arg p{font-size:.98rem;opacity:.7;line-height:1.5}
+
+/* ====== SECTION 6 — CTA ====== */
+#cta .glow{
+  position:absolute;inset:0;z-index:1;
+  background:radial-gradient(55% 55% at 50% 45%,rgba(255,107,74,.20),transparent 70%),
+             radial-gradient(45% 45% at 50% 60%,rgba(99,102,241,.16),transparent 70%);
+}
+#cta .lead{max-width:34ch;margin-top:1.4rem;opacity:.8}
+
+footer{padding:2.5rem 1rem;text-align:center;background:var(--night);color:var(--paper-soft);font-size:.85rem}
+
+/* ====== RESPONSIVE ====== */
+@media(min-width:760px){
+  .three{grid-template-columns:repeat(3,1fr)}
+  .agents-grid{grid-template-columns:repeat(2,1fr)}
+  .args{grid-template-columns:repeat(2,1fr)}
+  .wf-step{padding:1.8rem 0}
+}
+@media(min-width:1024px){
+  .agents-grid{grid-template-columns:repeat(4,1fr)}
+  .args{grid-template-columns:repeat(4,1fr)}
+  /* workflow zigzag desktop */
+  .wf-step{width:50%}
+  .wf-step:nth-child(even){margin-left:50%;flex-direction:row}
+  .wf-step:nth-child(odd){flex-direction:row-reverse;text-align:right}
+  .wf-step:nth-child(odd) .wf-body p{margin-left:auto}
+  .wf-step .wf-dot{position:relative;z-index:3}
+  .wf-step:nth-child(odd) .wf-dot{transform:translateX(50%)}
+  .wf-step:nth-child(even) .wf-dot{transform:translateX(-50%)}
+  .wf-step:nth-child(odd).in .wf-dot,.wf-step:nth-child(even).in .wf-dot{}
+}
+
+/* ====== ACCESSIBILITÉ : reduced motion ====== */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .wf-line path{stroke-dashoffset:0!important}
+  .wf-step.validation.in .wf-dot{animation:none}
+  .scroll-cue .arrow{animation:none}
+  *{transition-duration:.001s!important}
+}
+
+/* ====== PRINT ====== */
+@media print{
+  body,.section--dark,.section--paper{background:#fff!important;color:#000!important}
+  .glow,.scroll-cue,.wf-line{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .section{min-height:auto;page-break-inside:avoid;padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SECTION 1 — HERO ================= -->
+<section class="section section--dark center" id="hero">
+  <div class="glow"></div>
+  <div class="inner">
+    <p class="eyebrow reveal in">De l'idée au produit — sans équipe technique</p>
+
+    <!-- 4 agents connectés -->
+    <div class="hero-agents reveal in d1" aria-hidden="true">
+      <svg class="ag" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#6366F1" stroke-width="3"/><circle cx="40" cy="40" r="13" fill="#6366F1"/></svg>
+      <svg class="ag" viewBox="0 0 80 80"><polygon points="40,8 72,66 8,66" fill="none" stroke="#FF6B4A" stroke-width="3"/><circle cx="40" cy="48" r="11" fill="#FF6B4A"/></svg>
+      <svg class="ag" viewBox="0 0 80 80"><rect x="14" y="14" width="52" height="52" rx="10" fill="none" stroke="#22D3EE" stroke-width="3"/><rect x="30" y="30" width="20" height="20" rx="4" fill="#22D3EE"/></svg>
+      <svg class="ag" viewBox="0 0 80 80"><polygon points="40,8 72,40 40,72 8,40" fill="none" stroke="#10B981" stroke-width="3"/><path d="M28 40 l8 9 16 -18" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <h1 class="reveal in d2">Votre idée mérite d'exister.<br><span class="flame-text">On s'occupe du reste.</span></h1>
+    <p class="lead reveal in d3" style="margin-top:1.6rem">Une équipe d'agents IA spécialisés transforme votre idée en produit fini, de A à Z — avec votre validation à chaque étape.</p>
+
+    <div class="reveal in d4" style="margin-top:2.4rem">
+      <a href="#equipe" class="btn btn-ghost">Voir comment ça marche</a>
+    </div>
+
+    <div class="scroll-cue reveal in d5" aria-hidden="true"><span class="arrow"></span>Scroll</div>
+  </div>
+</section>
+
+<!-- ================= SECTION 2 — LE MESSAGE ================= -->
+<section class="section section--paper center" id="message">
+  <div class="inner">
+    <p class="eyebrow reveal">Le message</p>
+    <h2 class="reveal d1">Pas d'équipe de développement ?<br><span class="flame-text">Pas de problème.</span></h2>
+
+    <div class="three">
+      <div class="point reveal d2">
+        <div class="num">1</div>
+        <div><h3>Vous avez une idée</h3><p>Tout part de là. Un besoin, une intuition, un projet en tête — exprimé simplement, avec vos mots.</p></div>
+      </div>
+      <div class="point reveal d3">
+        <div class="num">2</div>
+        <div><h3>On la transforme en produit</h3><p>Spécifications, design, code, tests : chaque étape est prise en charge par un expert dédié.</p></div>
+      </div>
+      <div class="point reveal d4">
+        <div class="num">3</div>
+        <div><h3>Vous validez à chaque étape</h3><p>Rien n'avance sans vous. Vous gardez le contrôle, du premier croquis jusqu'à la livraison.</p></div>
+      </div>
+    </div>
+    <p class="lead reveal d5" style="margin-top:3rem;opacity:.65">Voici l'équipe qui s'occupe de tout.</p>
+  </div>
+</section>
+
+<!-- ================= SECTION 3 — L'ÉQUIPE ================= -->
+<section class="section section--dark center" id="equipe">
+  <div class="inner">
+    <p class="eyebrow reveal">L'équipe</p>
+    <h2 class="reveal d1">Quatre experts, <span class="indigo-text">un seul objectif</span></h2>
+    <p class="lead reveal d2" style="margin-top:1.2rem;opacity:.75">Chaque agent maîtrise son domaine. Ensemble, ils couvrent tout le parcours de votre idée.</p>
+
+    <div class="agents-grid">
+      <!-- PO -->
+      <div class="agent-card reveal d2" style="--ac:#6366F1" role="button" tabindex="0" aria-expanded="false">
+        <div class="agent-head">
+          <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#6366F1" stroke-width="3"/><circle cx="40" cy="40" r="13" fill="#6366F1"/></svg>
+          <div><div class="agent-tag">Product Owner</div><div class="agent-role">Le stratège</div></div>
+        </div>
+        <p class="agent-mission">Il transforme votre idée en plan d'action détaillé.</p>
+        <div class="agent-detail"><ul>
+          <li>Écrit les spécifications fonctionnelles de votre projet</li>
+          <li>Définit les critères de qualité vérifiables</li>
+          <li>Reste la source de vérité tout au long du projet</li>
+        </ul></div>
+      </div>
+      <!-- Designer -->
+      <div class="agent-card reveal d3" style="--ac:#FF6B4A" role="button" tabindex="0" aria-expanded="false">
+        <div class="agent-head">
+          <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><polygon points="40,8 72,66 8,66" fill="none" stroke="#FF6B4A" stroke-width="3"/><circle cx="40" cy="48" r="11" fill="#FF6B4A"/></svg>
+          <div><div class="agent-tag">Designer</div><div class="agent-role">Le créatif</div></div>
+        </div>
+        <p class="agent-mission">Il donne vie à votre idée visuellement.</p>
+        <div class="agent-detail"><ul>
+          <li>Crée les maquettes et l'interface utilisateur</li>
+          <li>Définit la direction artistique du produit</li>
+          <li>S'assure que c'est beau ET facile à utiliser</li>
+        </ul></div>
+      </div>
+      <!-- Dev -->
+      <div class="agent-card reveal d4" style="--ac:#22D3EE" role="button" tabindex="0" aria-expanded="false">
+        <div class="agent-head">
+          <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="14" width="52" height="52" rx="10" fill="none" stroke="#22D3EE" stroke-width="3"/><rect x="30" y="30" width="20" height="20" rx="4" fill="#22D3EE"/></svg>
+          <div><div class="agent-tag">Développeur</div><div class="agent-role">Le bâtisseur</div></div>
+        </div>
+        <p class="agent-mission">Il construit le produit, ligne par ligne.</p>
+        <div class="agent-detail"><ul>
+          <li>Code la fonctionnalité à partir des specs et maquettes</li>
+          <li>Écrit du code propre, testé et documenté</li>
+          <li>Travaille avec une IA de programmation de pointe</li>
+        </ul></div>
+      </div>
+      <!-- QA -->
+      <div class="agent-card reveal d5" style="--ac:#10B981" role="button" tabindex="0" aria-expanded="false">
+        <div class="agent-head">
+          <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><polygon points="40,8 72,40 40,72 8,40" fill="none" stroke="#10B981" stroke-width="3"/><path d="M28 40 l8 9 16 -18" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><div class="agent-tag">QA</div><div class="agent-role">Le gardien</div></div>
+        </div>
+        <p class="agent-mission">Il vérifie que tout fonctionne parfaitement.</p>
+        <div class="agent-detail"><ul>
+          <li>Teste chaque fonctionnalité de bout en bout</li>
+          <li>Vérifie les cas limites et la qualité</li>
+          <li>S'assure de la conformité aux spécifications</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 4 — LE WORKFLOW ================= -->
+<section class="section--dark" id="workflow">
+  <div class="wf-head">
+    <p class="eyebrow reveal">Le parcours</p>
+    <h2 class="reveal d1">De votre idée<br><span class="flame-text">à votre produit</span></h2>
+    <p class="lead reveal d2" style="margin-top:1rem;opacity:.7">Suivez le fil. Chaque étape vous rapproche du résultat — et vous décidez à chaque virage.</p>
+  </div>
+
+  <div class="wf-track" id="wfTrack">
+    <!-- fil conducteur SVG -->
+    <div class="wf-line" aria-hidden="true">
+      <svg id="wfThread" viewBox="0 0 3 1000" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="thread" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF6B4A"/>
+            <stop offset="40%" stop-color="#FFA94D"/>
+            <stop offset="70%" stop-color="#6366F1"/>
+            <stop offset="100%" stop-color="#10B981"/>
+          </linearGradient>
+        </defs>
+        <path id="threadPath" d="M1.5 0 L1.5 1000"/>
+      </svg>
+    </div>
+
+    <div class="wf-step reveal" data-c="flame">
+      <div class="wf-dot">1</div>
+      <div class="wf-body"><div class="wf-kind">Le point de départ</div><h3>Votre idée</h3><p>Tout commence par vous. Vous exprimez votre besoin, simplement, en mots.</p></div>
+    </div>
+
+    <div class="wf-step reveal" data-c="indigo">
+      <div class="wf-dot">2</div>
+      <div class="wf-body"><div class="wf-kind">Product Owner</div><h3>Spécification</h3><p>Le PO transforme votre idée en spécification fonctionnelle détaillée et claire.</p></div>
+    </div>
+
+    <div class="wf-step validation reveal">
+      <div class="wf-dot">✓</div>
+      <div class="wf-body"><div class="wf-kind">À vous de jouer</div><h3>Validation</h3><p>Vous relisez la spec : vous validez, ou vous ajustez. Rien n'avance sans votre accord.</p><span class="wf-badge">Point de contrôle client</span></div>
+    </div>
+
+    <div class="wf-step reveal" data-c="flame">
+      <div class="wf-dot">3</div>
+      <div class="wf-body"><div class="wf-kind">Designer</div><h3>Design</h3><p>Le Designer crée les maquettes de l'interface et la direction artistique.</p></div>
+    </div>
+
+    <div class="wf-step validation reveal">
+      <div class="wf-dot">✓</div>
+      <div class="wf-body"><div class="wf-kind">À vous de jouer</div><h3>Validation</h3><p>Vous découvrez les maquettes : vous validez, ou vous affinez le design.</p><span class="wf-badge">Point de contrôle client</span></div>
+    </div>
+
+    <div class="wf-step reveal" data-c="cyan">
+      <div class="wf-dot">4</div>
+      <div class="wf-body"><div class="wf-kind">Développeur</div><h3>Développement</h3><p>Le Dev construit la fonctionnalité, à partir des specs et des maquettes validées.</p></div>
+    </div>
+
+    <div class="wf-step reveal" data-c="emerald-q">
+      <div class="wf-dot">5</div>
+      <div class="wf-body"><div class="wf-kind">QA</div><h3>Tests qualité</h3><p>Le QA teste le produit selon les critères d'acceptation définis dès le départ.</p></div>
+    </div>
+
+    <div class="wf-step reveal" data-c="flame">
+      <div class="wf-dot">★</div>
+      <div class="wf-body"><div class="wf-kind">Le résultat</div><h3>Livraison</h3><p>Votre idée est maintenant un produit. Le parcours est terminé.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 5 — POURQUOI Y CROIRE ================= -->
+<section class="section section--paper center" id="confiance">
+  <div class="inner">
+    <p class="eyebrow reveal">Pourquoi vous pouvez y croire</p>
+    <h2 class="reveal d1">La confiance, <span class="emerald-text">par construction</span></h2>
+
+    <div class="args">
+      <div class="arg reveal d2">
+        <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><polygon points="40,8 72,40 40,72 8,40" fill="none" stroke="#10B981" stroke-width="4"/><path d="M28 40 l8 9 16 -18" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Vous validez à chaque étape</h3>
+        <p>Aucun développement à l'aveugle. Vous gardez le contrôle du début à la fin.</p>
+      </div>
+      <div class="arg reveal d3">
+        <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#6366F1" stroke-width="4"/><circle cx="40" cy="40" r="12" fill="#6366F1"/></svg>
+        <h3>Chaque agent est un spécialiste</h3>
+        <p>Une expertise pointue à chaque étape, plutôt qu'un généraliste qui touche à tout.</p>
+      </div>
+      <div class="arg reveal d4">
+        <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><rect x="18" y="12" width="44" height="56" rx="6" fill="none" stroke="#FF6B4A" stroke-width="4"/><path d="M28 30 h24 M28 42 h24 M28 54 h14" stroke="#FF6B4A" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Tout est tracé par écrit</h3>
+        <p>Specs, critères, tests : rien n'est implicite. Chaque décision est documentée.</p>
+      </div>
+      <div class="arg reveal d5">
+        <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 40 h40" stroke="#FFA94D" stroke-width="4" stroke-linecap="round"/><path d="M44 28 l14 12 -14 12" fill="none" stroke="#FFA94D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>De l'idée au produit, sans friction</h3>
+        <p>Pas de coordination d'équipe humaine à gérer. Le workflow avance tout seul.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 6 — CTA FINAL ================= -->
+<section class="section section--dark center" id="cta">
+  <div class="glow"></div>
+  <div class="inner">
+    <p class="eyebrow reveal">Et maintenant ?</p>
+    <h2 class="reveal d1">Et si on donnait vie<br><span class="flame-text">à votre idée ?</span></h2>
+    <p class="lead reveal d2">Parlons de votre projet. La première conversation ne coûte rien — juste une idée à partager.</p>
+    <div class="reveal d3" style="margin-top:2.4rem">
+      <a class="btn btn-flame" href="mailto:contact@example.com?subject=Je%20veux%20concr%C3%A9tiser%20mon%20id%C3%A9e">Parlons-en</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Workflow Multi-Agents IA — Votre idée, notre équipe. © 2026</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Reveal au scroll (Intersection Observer) ----
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:.18, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // ---- Workflow : étapes + fil conducteur qui se dessine ----
+  var steps = document.querySelectorAll('.wf-step');
+  var path = document.getElementById('threadPath');
+  var len = 1000;
+  if(path){
+    try{ len = path.getTotalLength(); }catch(e){}
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = reduce ? 0 : len;
+  }
+
+  if('IntersectionObserver' in window && !reduce){
+    var sio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+    },{threshold:.4});
+    steps.forEach(function(s){ sio.observe(s); });
+
+    // dessine le fil proportionnellement au scroll dans la section workflow
+    var track = document.getElementById('wfTrack');
+    function draw(){
+      if(!track || !path) return;
+      var r = track.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var total = r.height + vh*0.5;
+      var progressed = Math.min(Math.max(vh*0.6 - r.top, 0), total);
+      var ratio = Math.min(progressed/total, 1);
+      path.style.strokeDashoffset = len*(1-ratio);
+    }
+    var ticking=false;
+    window.addEventListener('scroll', function(){
+      if(!ticking){ requestAnimationFrame(function(){ draw(); ticking=false; }); ticking=true; }
+    },{passive:true});
+    draw();
+  } else {
+    steps.forEach(function(s){ s.classList.add('in'); });
+  }
+
+  // ---- Cartes agents : tap mobile + clavier ----
+  document.querySelectorAll('.agent-card').forEach(function(card){
+    function toggle(){
+      var open = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', open ? 'true':'false');
+    }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); toggle(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
