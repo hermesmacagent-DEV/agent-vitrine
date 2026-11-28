@@ -1,5 +1,7 @@
 # Page Vitrine — Workflow Multi-Agents IA
 
+> **STATUT : PAUSE** — Pause officielle depuis le 28/11/2026 (doctrine v4) : aucun livrable en cours, seuls les crons de supervision déjà recettés continuent. Reprise sur ordre de Seydou.
+
 Page vitrine immersive présentant le workflow d'agents IA spécialisés.
 
 ## Équipe
